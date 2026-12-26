@@ -1,12 +1,12 @@
-# JORJ1989F13: Neon Borough Remastered
+# JORJ1989F13: Neon Borough: After Dark
 
-**Neon Borough Remastered**. Six districts, one phone, and everybody wants something. The street-crime city in 3D, on foot and at the wheel.
+**Neon Borough: After Dark**. Six districts, one phone, and everybody wants something. The street-crime city in 3D, on foot and at the wheel.
 
 Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 
 | Title | Folder | Size | First version |
 | --- | --- | --- | --- |
-| Neon Borough Remastered | `games/neon-borough-4k/` | 15 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
+| Neon Borough: After Dark | `games/neon-borough-4k/` | 15 MB | [Neon Borough](https://jorj1989f.github.io/JORJ1989F08/games/neon-borough/) |
 
 ## Turn the site on
 

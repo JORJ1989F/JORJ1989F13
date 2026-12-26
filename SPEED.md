@@ -12,9 +12,9 @@ Every page in this repo was loaded and timed. The slow ones were profiled, and t
 
 | Game | Ready before | Ready now | Changes |
 |---|---:|---:|---:|
-| Neon Borough Remastered | 3.1 s | 2.5 s | 14 |
+| Neon Borough: After Dark | 3.1 s | 2.5 s | 14 |
 
-## Neon Borough Remastered
+## Neon Borough: After Dark
 `games/neon-borough-4k/`
 
 1. Every shader the first view needs is started at once, so the graphics driver builds them side by side instead of one after another.

@@ -17,3 +17,5 @@ Part of [J@ck's Projects](https://jorj1989f.github.io/JORJ1989F10/).
 Each game's folder has a `LICENSES.txt` for the pictures, models, letters and code it uses.
 
 Produced by Jack Orville Rose Jr
+
+How each game was made to load faster: [SPEED.md](SPEED.md)

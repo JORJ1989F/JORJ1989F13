@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><script src="../shared/hubpad.js" data-app="neon-borough-4k"></script>
-  <meta charset="utf-8">
+  <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="author" content="Jack Orville Rose Jr">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10111b">
@@ -12,6 +12,102 @@
   <link rel="stylesheet" href="look.css">
   <script src="../shared/needs3d.js"></script>
   <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<!-- speed: made by speed/tune.mjs, do not edit by hand -->
+<script>/* music comes after pictures and code */(function(f){window.fetch=function(u,o){return typeof u==='string'&&/\.(mp3|ogg|m4a|wav)(\?|$)/i.test(u)&&!(o&&o.priority)?f.call(this,u,Object.assign({priority:'low'},o)):f.apply(this,arguments)}})(window.fetch)</script>
+<link rel="modulepreload" href="./kit/gfx.js">
+<link rel="modulepreload" href="./kit/nature.js">
+<link rel="modulepreload" href="./kit/city.js">
+<link rel="modulepreload" href="./kit/actors.js">
+<link rel="modulepreload" href="./kit/app.js">
+<link rel="modulepreload" href="./game.js">
+<link rel="modulepreload" href="./vendor/addons/utils/SkeletonUtils.js">
+<link rel="modulepreload" href="./vendor/three.module.min.js">
+<link rel="modulepreload" href="./vendor/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="./vendor/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="./vendor/addons/libs/meshopt_decoder.module.js">
+<link rel="modulepreload" href="./taxi-dialogue.js">
+<link rel="modulepreload" href="./taxi-contracts.js">
+<link rel="modulepreload" href="./friend-contacts.js">
+<link rel="modulepreload" href="./player-guidance.js">
+<link rel="modulepreload" href="./city-activities.js">
+<link rel="preload" as="font" type="font/woff2" href="./fonts/dm-mono-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="./fonts/barlow-condensed-700.woff2" crossorigin>
+<link rel="prefetch" href="./mdl/car_saloon.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_saloon_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_estate.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_estate_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_hatch.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_hatch_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_van.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_van_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_pickup.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_pickup_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_kei.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/car_kei_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/k_goose.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_tomas.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_bram.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_mei.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_ines.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_osei.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_edda.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_arlo.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_tomas_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_bram_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_mei_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_ines_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_osei_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_edda_far.glb" fetchpriority="high">
+<link rel="prefetch" href="./mdl/p_arlo_far.glb" fetchpriority="high">
+<link rel="preload" as="image" href="./art/cover.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="./tex/noise.png" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/leaf/oval.webp" crossorigin fetchpriority="high">
+<link rel="preload" as="image" href="./tex/asphalt_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/asphalt_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/corr_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/corr_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/conc_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/conc_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wstrata_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wstrata_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice2_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/ice2_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wsnow_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wsnow_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wsand_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wsand_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/water_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/slab_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/slab_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/copper_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/copper_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paving_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/paving_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/brick_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plaster_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sandst_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/sandst_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plate_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plank_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/plank_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_oak_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_oak_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/blossom.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_pine_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_pine_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/spruce.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/palm.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_palm_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/leaf/b_palm_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wool2_c.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/wool2_n.webp" crossorigin fetchpriority="low">
+<link rel="preload" as="image" href="./tex/carmask.webp" crossorigin fetchpriority="low">
+<style>.rk.rk-load{transition-duration:.15s!important;transition-delay:0s!important}</style>
+<script>/* keeps downloaded files for the next visit, see speed-sw.js */if(/\.github\.io$/.test(location.hostname)&&'serviceWorker'in navigator)addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../speed-sw.js',{scope:'./'}).then(function(){return navigator.serviceWorker.ready}).then(function(r){setTimeout(function(){r.active&&r.active.postMessage({keep:performance.getEntriesByType('resource').map(function(e){return e.name})})},4000)}).catch(function(){})},2500)})</script>
+<!-- /speed -->
   <script type="module" src="view.js"></script>
 </head>
 <body>

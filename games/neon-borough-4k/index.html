@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><script src="../shared/pop.js"></script><script src="../shared/hubpad.js" data-app="weird-games/games/neon-borough"></script>
+<head><script src="../shared/pop.js" data-pop='{"sat":0,"lift":0.1,"rim":0.3,"line":1.1,"vivid":1.06,"back":0.1,"calm":0.1}'></script><script src="../shared/hubpad.js" data-app="weird-games/games/neon-borough"></script>
   <meta charset="utf-8"><!-- speed-first --><script>/* the browser's own Math.hypot is about five times slower than this */(function(){var S=Math.sqrt,O=Math.hypot;Math.hypot=function(a,b,c){var n=arguments.length;return n===2?S(a*a+b*b):n===3?S(a*a+b*b+c*c):O.apply(Math,arguments)}})()</script><!-- /speed-first -->
 <meta name="author" content="Jack Orville Rose Jr">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -20,6 +20,11 @@
 <link rel="modulepreload" href="./kit/actors.js">
 <link rel="modulepreload" href="./kit/app.js">
 <link rel="modulepreload" href="./game.js">
+<link rel="modulepreload" href="./streets.js">
+<link rel="modulepreload" href="../shared/streetlife/town.js">
+<link rel="modulepreload" href="../shared/streetlife/folk.js">
+<link rel="modulepreload" href="../shared/streetlife/crash.js">
+<link rel="modulepreload" href="../shared/streetlife/noise.js">
 <link rel="modulepreload" href="./vendor/addons/utils/SkeletonUtils.js">
 <link rel="modulepreload" href="./vendor/three.module.min.js">
 <link rel="modulepreload" href="./vendor/addons/utils/BufferGeometryUtils.js">
@@ -45,20 +50,23 @@
 <link rel="prefetch" href="./mdl/car_kei.glb" fetchpriority="high">
 <link rel="prefetch" href="./mdl/car_kei_far.glb" fetchpriority="high">
 <link rel="prefetch" href="./mdl/k_goose.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_tomas.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_bram.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_mei.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_ines.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_osei.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_edda.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_arlo.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_tomas_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_bram_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_mei_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_ines_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_osei_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_edda_far.glb" fetchpriority="high">
-<link rel="prefetch" href="./mdl/p_arlo_far.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/moves.bin" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f01.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m03.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m06.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f05.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m12.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f08.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m13.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f13.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/m16.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/f14.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/b02.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/g01.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/b05.glb" fetchpriority="high">
+<link rel="prefetch" href="../shared/streetlife/people/w01.glb" fetchpriority="high">
 <link rel="preload" as="image" href="./art/cover.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="./tex/noise.png" crossorigin fetchpriority="high">
 <link rel="preload" as="image" href="./tex/leaf/oval.webp" crossorigin fetchpriority="high">
@@ -158,8 +166,8 @@
       <div class="wanted" aria-label="Wanted level"><span class="wanted-label">HEAT</span><div id="stars" class="stars">☆☆☆☆☆</div></div>
     </section>
     <footer class="controls">
-      <div class="control-keys"><span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> MOVE</span><span><kbd>E</kbd> ENTER / INTERACT</span><span><kbd>J</kbd> CITY BOARD</span><span><kbd>C</kbd> VIEW</span><span><kbd>F2</kbd> PICTURE</span></div>
-      <div class="control-keys control-right"><span><kbd>SHIFT</kbd> BRAKE / SPRINT</span><button id="city-board-button" class="sound-button city-board-button" aria-label="Open city activity board" disabled>J · CITY BOARD</button><button id="sound" class="sound-button" aria-label="Toggle sound">SOUND <span>ON</span></button></div>
+      <div class="control-keys"><span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> MOVE</span><span><kbd>E</kbd> ENTER / TALK</span><span><kbd>J</kbd> CITY BOARD</span><span><kbd>C</kbd> VIEW</span><span><kbd>F2</kbd> PICTURE</span></div>
+      <div class="control-keys control-right"><span><kbd>SHIFT</kbd> HANDBRAKE / SPRINT</span><button id="city-board-button" class="sound-button city-board-button" aria-label="Open city activity board" disabled>J · CITY BOARD</button><button id="sound" class="sound-button" aria-label="Toggle sound">SOUND <span>ON</span></button></div>
     </footer>
     <div class="mobile-controls" aria-label="Touch controls">
       <div class="dpad"><button data-key="ArrowUp">▲</button><div><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div>

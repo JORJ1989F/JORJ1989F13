@@ -119,7 +119,7 @@
     if (t - syncT < 120 || (target && target.dataset && target.dataset.padOn)) return; syncT = t;
     if (target && target.spot) { if (!spots().includes(target)) target = null; return; } const v = main(), A = v.d.activeElement;
     if (A && A !== target && A !== v.d.body && A.matches && A.matches(SEL) && !(A.tagName === 'CANVAS') && !(!target && (typed(A) || A.tagName === 'SELECT')) && vis(rectOf(A, v))) { target = A; tv = v; return; }
-    if (!target) return; if (!target.isConnected) { target = null; return; }
+    if (!target) return; if (!target.isConnected || target.tagName !== 'INPUT' && target.checkVisibility && !target.checkVisibility({ opacityProperty: true, visibilityProperty: true })) { target = null; if (A && A !== v.d.body && A.blur && !/CANVAS|IFRAME/.test(A.tagName)) A.blur(); return; }
     const r = rectOf(target, tv); if (!inView(r) || !(r.cx > 0 && r.cy > 0 && r.cx < innerWidth && r.cy < innerHeight)) return;
     const h = at(r.cx, r.cy).e; if (h && h !== target && !target.contains(h) && !h.contains(target) && !(h.closest && h.closest('label') && h.closest('label').control === target)) { if (++covered > 4) { covered = 0; target = null; try { A.blur(); } catch (e) { } } } else covered = 0;
   };
